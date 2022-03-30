@@ -107,7 +107,7 @@ POST
 ``` 
 Http Status request. Will return error if invalid request, or expired token
 ```
-
+<hr>
 
 ### Employee Registration 
   
