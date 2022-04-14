@@ -349,7 +349,7 @@ Admins have the ability to update other accounts and their information.
   
 ```json
 PATH:
-api/v1/account/update_account_info_from_admin
+api/v1/accounts/update_account_info_from_admin
 
 METHOD:
 POST
