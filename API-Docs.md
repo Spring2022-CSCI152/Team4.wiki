@@ -14,7 +14,10 @@ This page documents the API endpoints included in this project. The contain the 
     * [Session](#session)    
         * [Login](#login)  
         * [Logout](#logout)  
-    * Management  
+    * [Management](#management)  
+        * [Account Info](#get-account-info)  
+        * [Admin Account Info](#admin-account-info)
+        * [Employee Account Info](#employee-account-info)      
 * Authentication/Authorization
 * Reports
 
@@ -202,4 +205,138 @@ RESPONSE:
 HTTPStatus: 200
 ```
 
+### Management  
+  
+### Get Account Info  
+  
+**Description:**  
+A user is entitled to retrieving their own account info. The standard request parameters are required in the body. As always the password field is nulled upon return.  
+  
+```json  
+PATH:
+api/v1/accounts/my_account_info
 
+METHOD:
+GET
+
+BODY:
+ {
+    "token": "01090f1a5ae3b0b9e7afe3deb7f377e75c0731df120eef74a685d341d6f2df75",
+    "accountId": {
+        "accountIdString": "5f8d5979-718e-48c1-813c-60168cb04fc8",
+        "email": "someEmail",
+        "businessId": 100
+    }
+}
+
+RESPONSE:
+{
+    "businessId": 100,
+    "email": "someEmail",
+    "password": null,
+    "firstName": "FirstName",
+    "lastName": "LastName",
+    "timestamp": "2022-04-14T02:38:55.385+00:00",
+    "jobTitle": "Admin",
+    "token": null,
+    "accountId": {
+        "accountIdString": "5f8d5979-718e-48c1-813c-60168cb04fc8",
+        "email": "someEmail",
+        "businessId": 100
+    },
+    "accountIdString": "5f8d5979-718e-48c1-813c-60168cb04fc8"
+}
+```
+  
+### Admin Account Info  
+  
+**Description:**  
+If the user is an admin, they can retrieve another admin accounts info. In addition to the base request parameters, a targetId field will be required as well. This field contains the same accountIdString, email, and businessId fields the accountId field requires. The targeted accountIdString field is allowed to be null.  
+  
+```json  
+PATH:
+api/v1/accounts/get_admin_account_info
+
+METHOD:
+GET
+
+BODY:
+{
+    "token": "38e806bed4dda4651fc7d3c50218298d3be1f3fcf5c20f2c6005c1b6dd1632cb",
+    "accountId": {
+        "accountIdString": "9c13033c-f354-4b8f-837a-239c1528344d",
+        "email": "someEmail",
+        "businessId": 100
+    },
+    "targetId": {
+        "accountIdString": null,
+        "email": "newEmail",
+        "businessId": 100
+    }
+}
+
+RESPONSE:
+
+{
+    "businessId": 100,
+    "email": "newEmail",
+    "password": null,
+    "firstName": "newFirstName",
+    "lastName": "newLastName",
+    "timestamp": "2022-04-14T03:29:37.795+00:00",
+    "jobTitle": "newAdmin",
+    "token": null,
+    "accountId": {
+        "accountIdString": "5b1cc20e-a352-4c9f-82ba-b38ba8055b9a",
+        "email": "newEmail",
+        "businessId": 100
+    },
+    "accountIdString": "5b1cc20e-a352-4c9f-82ba-b38ba8055b9a"
+}
+```  
+### Employee Account Info  
+
+**Description:** 
+If the user is an Admin, they will be able to access an Employee Accounts information, except the password. Using the same parameters as the Admin Account Info request above, they will be returned the respective information  
+  
+```json  
+PATH:
+api/v1/accounts/get_employee_account_info
+
+METHOD:
+GET
+
+BODY:
+{
+    "token": "fe5604d7b3888aca548863852517770cb1b5221909241de6ba05785ab1069671",
+    "accountId": {
+        "accountIdString": "b8182d03-59da-4387-a1c7-62ce67379c85",
+        "email": "someEmail",
+        "businessId": 100
+    },
+    "targetId": {
+        "accountIdString": null,
+        "email": "newEmailEmp",
+        "businessId": 100
+    }
+}
+
+RESPONSE:
+{
+    "businessId": 100,
+    "email": "newEmailEmp",
+    "password": null,
+    "firstName": "newFirstNameEmp",
+    "lastName": "newLastNameEmp",
+    "timestamp": "2022-04-14T04:04:59.473+00:00",
+    "jobTitle": "newAdminEmp",
+    "token": null,
+    "accountId": {
+        "accountIdString": "3e554894-e161-4e7f-afcd-05de77c24091",
+        "email": "newEmailEmp",
+        "businessId": 100
+    },
+    "permissionsList": [],
+    "accountIdString": "3e554894-e161-4e7f-afcd-05de77c24091"
+}  
+```
