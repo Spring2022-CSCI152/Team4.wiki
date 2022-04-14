@@ -18,7 +18,12 @@ This page documents the API endpoints included in this project. The contain the 
         * [Account Info](#get-account-info)  
         * [Admin Account Info](#admin-account-info)
         * [Employee Account Info](#employee-account-info) 
-        * [Updating Other Accounts](#updating-other-accounts)     
+        * [Updating Other Accounts](#updating-other-accounts)  
+        * [Update Admin Account](#update-admin-account)  
+        * [Update Employee Account](#update-employee-account)  
+        * [Update Permissions](#update-permissions)  
+        * [Promote Account](#promote-account)    
+        * [Demote Account](#demote-account)     
 * Authentication/Authorization
 * Reports
 
@@ -391,4 +396,46 @@ RESPONSE:
     "permissionsList": [],
     "accountIdString": "06884ecb-3fcd-464a-8645-b97442971337"
 }
-```
+``` 
+
+### Update Admin Account  
+
+**Description:**  
+An Admin can update their own account information with the following.  
+  
+### Update Employee Account  
+  
+**Description:**  
+Just as Admins, Employees can update their own account information  
+  
+### Update Permissions  
+  
+**Description:**  
+An Admin can update the permissions of an employee account. Permissions are as follows:  
+Permission Code | Description  
+---|---   
+CR | Create Reports
+ER | Edit Reports
+DR | Delete Reports
+CU | Create Updates
+EU | Edit Updates
+DU | Delete Updates
+CA | Create Attachments
+DA | Delete Attachments
+CI | Create Images
+EI | Edit Images
+CP | Create Profiles
+EP | Edit Profiles
+DP | Delete Profiles
+EN | Enable/Disable Notifications
+  
+### Promote Account  
+  
+**Description:**  
+An Admin is allowed to Promote another account to Admin account if it is not already one.  
+  
+### Demote Account  
+  
+**Description:**  
+In some cases, it may be necessary for an Admin account to be Demoted to a regular Employee Account. This can only be done by another admin
+account.  
