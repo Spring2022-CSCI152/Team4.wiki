@@ -17,7 +17,8 @@ This page documents the API endpoints included in this project. The contain the 
     * [Management](#management)  
         * [Account Info](#get-account-info)  
         * [Admin Account Info](#admin-account-info)
-        * [Employee Account Info](#employee-account-info)      
+        * [Employee Account Info](#employee-account-info) 
+        * [Updating Other Accounts](#updating-other-accounts)     
 * Authentication/Authorization
 * Reports
 
@@ -338,5 +339,30 @@ RESPONSE:
     },
     "permissionsList": [],
     "accountIdString": "3e554894-e161-4e7f-afcd-05de77c24091"
+}  
+```
+
+### Updating Other Accounts  
+  
+**Description:**  
+Admins have the ability to update other accounts and their information.   
+  
+```json
+{
+    "businessId": 100,
+    "email": "newEmailEmp",
+    "password": null,
+    "firstName": "updatedEmpFirstName",
+    "lastName": "updatedEmpLastName",
+    "timestamp": "2022-04-14T06:42:03.764+00:00",
+    "jobTitle": "Updated Emp Title",
+    "token": null,
+    "accountId": {
+        "accountIdString": "06884ecb-3fcd-464a-8645-b97442971337",
+        "email": "newEmailEmp",
+        "businessId": 100
+    },
+    "permissionsList": [],
+    "accountIdString": "06884ecb-3fcd-464a-8645-b97442971337"
 }  
 ```
