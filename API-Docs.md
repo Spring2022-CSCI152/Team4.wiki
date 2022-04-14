@@ -348,6 +348,32 @@ RESPONSE:
 Admins have the ability to update other accounts and their information.   
   
 ```json
+PATH:
+api/v1/account/update_account_info_from_admin
+
+METHOD:
+POST
+
+BODY:
+{
+    "token": "5ad8c15c4fa8ff4b338b06524a6e72aaaf2627e9dcc877bf4d34e60edc8ebb1a",
+    "accountId": {
+        "accountIdString": "4813ac92-22a4-4ab6-b387-8374dbf6ed8e",
+        "email": "someEmail",
+        "businessId": 100
+    },
+    "targetId": {
+        "accountIdString": "06884ecb-3fcd-464a-8645-b97442971337",
+        "email": "newEmailEmp",
+        "businessId": 100
+    },
+    "password": "updatedEmpPassword",
+    "firstName": "updatedEmpFirstName",
+    "lastName": "updatedEmpLastName",
+    "jobTitle": "Updated Emp Title"
+}
+
+RESPONSE:
 {
     "businessId": 100,
     "email": "newEmailEmp",
@@ -364,5 +390,5 @@ Admins have the ability to update other accounts and their information.
     },
     "permissionsList": [],
     "accountIdString": "06884ecb-3fcd-464a-8645-b97442971337"
-}  
+}
 ```
