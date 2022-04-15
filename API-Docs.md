@@ -434,8 +434,92 @@ EN | Enable/Disable Notifications
 **Description:**  
 An Admin is allowed to Promote another account to Admin account if it is not already one.  
   
+```json  
+PATH:
+api/v1/accounts/promote
+
+METHOD:
+POST
+
+BODY:
+{
+    "token": "a98e0d0b5bc32af42cc39bd5c7d45933c6bf24dd51ffc3c2730ca861db7d8109",
+    "accountId": {
+        "accountIdString": "349aea79-caef-49d0-950b-9a1665b8fe1e",
+        "email": "someEmail",
+        "businessId": 100
+    },
+    "targetId": {
+        "accountIdString": "4fa168b7-bbb6-4493-9a3d-815db7b608de",
+        "email": "newEmail",
+        "businessId": 100
+    }
+}
+
+
+RESPONSE:
+{
+    "businessId": 100,
+    "email": "newEmail",
+    "password": null,
+    "firstName": "newFirstName",
+    "lastName": "newLastName",
+    "timestamp": "2022-04-15T04:37:12.078+00:00",
+    "jobTitle": "newAdmin",
+    "token": null,
+    "accountId": {
+        "accountIdString": "4fa168b7-bbb6-4493-9a3d-815db7b608de",
+        "email": "newEmail",
+        "businessId": 100
+    },
+    "accountIdString": "4fa168b7-bbb6-4493-9a3d-815db7b608de"
+}
+```
 ### Demote Account  
   
 **Description:**  
 In some cases, it may be necessary for an Admin account to be Demoted to a regular Employee Account. This can only be done by another admin
 account.  
+  
+```json  
+PATH:
+/api/v1/accounts/demote
+
+METHOD:
+POST
+
+BODY:
+{
+    "token": "a98e0d0b5bc32af42cc39bd5c7d45933c6bf24dd51ffc3c2730ca861db7d8109",
+    "accountId": {
+        "accountIdString": "349aea79-caef-49d0-950b-9a1665b8fe1e",
+        "email": "someEmail",
+        "businessId": 100
+    },
+    "targetId": {
+        "accountIdString": "4fa168b7-bbb6-4493-9a3d-815db7b608de",
+        "email": "newEmail",
+        "businessId": 100
+    }
+}
+
+
+RESPONSE:
+{
+    "businessId": 100,
+    "email": "newEmail",
+    "password": null,
+    "firstName": "newFirstName",
+    "lastName": "newLastName",
+    "timestamp": "2022-04-15T04:37:50.201+00:00",
+    "jobTitle": "newAdmin",
+    "token": null,
+    "accountId": {
+        "accountIdString": "4fa168b7-bbb6-4493-9a3d-815db7b608de",
+        "email": "newEmail",
+        "businessId": 100
+    },
+    "permissionsList": [],
+    "accountIdString": "4fa168b7-bbb6-4493-9a3d-815db7b608de"
+}
+```
