@@ -429,6 +429,55 @@ EP | Edit Profiles
 DP | Delete Profiles
 EN | Enable/Disable Notifications
   
+```json  
+PATH:
+api/v1/accounts/update_permissions
+
+METHOD:
+POST
+
+BODY:
+{
+    "token": "ebe010cfcb4b525b1967d00f61ecc6626d6cb3e900ca1b9bd13d65f08f3a68c2",
+    "accountId": {
+        "accountIdString": "0fe022f5-6254-4e2b-b69f-05aa36a802e1",
+        "email": "someEmail",
+        "businessId": 100
+    },
+    "targetId": {
+        "accountIdString": "334ff6ae-ca75-4e37-a0b6-3a704e3078c6",
+        "email": "newEmailEmp",
+        "businessId": 100
+    },
+    "permissions": ["CR", "DR", "ER", "CU", "DU"]
+}
+
+
+RESPONSE:
+{
+    "businessId": 100,
+    "email": "newEmailEmp",
+    "password": null,
+    "firstName": "newFirstNameEmp",
+    "lastName": "newLastNameEmp",
+    "timestamp": "2022-04-15T05:16:43.965+00:00",
+    "jobTitle": "newAdminEmp",
+    "token": null,
+    "accountId": {
+        "accountIdString": "334ff6ae-ca75-4e37-a0b6-3a704e3078c6",
+        "email": "newEmailEmp",
+        "businessId": 100
+    },
+    "permissionsList": [
+        "CR",
+        "ER",
+        "DR",
+        "CU",
+        "DU"
+    ],
+    "accountIdString": "334ff6ae-ca75-4e37-a0b6-3a704e3078c6"
+}
+```
 ### Promote Account  
   
 **Description:**  
