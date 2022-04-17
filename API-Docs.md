@@ -24,7 +24,7 @@ This page documents the API endpoints included in this project. The contain the 
         * [Update Permissions](#update-permissions)  
         * [Promote Account](#promote-account)    
         * [Demote Account](#demote-account)     
-* Authentication/Authorization  
+* [Authentication/Authorization](#auth)  
     * [Validate Token](#validate)  
     * [Invalidate Token](#invalidate)  
     * [Refresh Token](#refresh)
