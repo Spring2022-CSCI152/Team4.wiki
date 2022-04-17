@@ -24,7 +24,10 @@ This page documents the API endpoints included in this project. The contain the 
         * [Update Permissions](#update-permissions)  
         * [Promote Account](#promote-account)    
         * [Demote Account](#demote-account)     
-* Authentication/Authorization
+* Authentication/Authorization  
+    * [Validate Token](#validate)  
+    * [Invalidate Token](#invalidate)  
+    * [Refresh Token](#refresh)
 * Reports
 
 <hr>
@@ -572,3 +575,88 @@ RESPONSE:
     "accountIdString": "4fa168b7-bbb6-4493-9a3d-815db7b608de"
 }
 ```
+
+
+## Auth  
+  
+### Validate  
+  
+**Description:**  
+For use with other micro-services, this endpoint will validate if a token is active and non-expired. If the token is validated, it will return a 200 Ok Status. Otherwise it will return an Error.  
+  
+```json
+PATH:
+api/v1/auth/validate  
+  
+METHOD: 
+POST  
+  
+BODY:
+{
+    "token": "a98e0d0b5bc32af42cc39bd5c7d45933c6bf24dd51ffc3c2730ca861db7d8109",
+    "accountId": {
+        "accountIdString": "349aea79-caef-49d0-950b-9a1665b8fe1e",
+        "email": "someEmail",
+        "businessId": 100
+    }
+}
+ 
+RESPONSE:  
+HTTP 200 OK, Or HTTP 500 Error
+``` 
+
+### Invalidate  
+ 
+**Description:** 
+While not intended for use directly, a user can be effectively 'logged out' when their token is invalidated. This endpoint allows for redundant 
+invalidation.
+
+  
+```json
+PATH:
+api/v1/auth/invalidate  
+  
+METHOD: 
+POST  
+  
+BODY:
+{
+    "token": "a98e0d0b5bc32af42cc39bd5c7d45933c6bf24dd51ffc3c2730ca861db7d8109",
+    "accountId": {
+        "accountIdString": "349aea79-caef-49d0-950b-9a1665b8fe1e",
+        "email": "someEmail",
+        "businessId": 100
+    }
+}
+ 
+RESPONSE:  
+HTTP 200 OK, Or HTTP 500 Error
+``` 
+  
+
+
+### Refresh  
+  
+**Description:**  
+This endpoint will refresh a token. By default a token has a limited amount of time to be validated, by refreshing it, that time will get extended, effectively allowing a user to maintain a session.  
+  
+```json
+PATH:
+api/v1/auth/refresh
+  
+METHOD: 
+POST  
+  
+BODY:
+{
+    "token": "a98e0d0b5bc32af42cc39bd5c7d45933c6bf24dd51ffc3c2730ca861db7d8109",
+    "accountId": {
+        "accountIdString": "349aea79-caef-49d0-950b-9a1665b8fe1e",
+        "email": "someEmail",
+        "businessId": 100
+    }
+}
+ 
+RESPONSE:  
+HTTP 200 OK, Or HTTP 500 Error
+``` 
