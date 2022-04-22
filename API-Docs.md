@@ -27,8 +27,22 @@ This page documents the API endpoints included in this project. The contain the 
 * [Authentication/Authorization](#auth)  
     * [Validate Token](#validate)  
     * [Invalidate Token](#invalidate)  
-    * [Refresh Token](#refresh)
-* Reports
+    * [Refresh Token](#refresh)  
+* [Reports](#reports)    
+    * [Report Formats](#report-format)  
+        * [Set Report Format](#set-report-format)  
+        * [Get Report Format)(#get-report-format)  
+    * [Profile Formats](#pofile-format)    
+        * [Set Profile Format](#set-profile-format)  
+        * [Get Profile Format)(#get-profile-format)  
+    * [Report Submission](#report-submission)  
+    * [Report Edits](#report-edits)   
+    * [Mass Report Retrieval)(#mass-report-retrieval)  
+    * [Profile Submission](#profile-submission)  
+    * [Profile Edits](#profile-edits)  
+    * [Profile Retrieval](#profile-retrieval)  
+    * [Mass Profile Retrieval](#mass-profile-retrieval)
+* Images
 
 <hr>
 
@@ -659,4 +673,19 @@ BODY:
  
 RESPONSE:  
 HTTP 200 OK, Or HTTP 500 Error
-``` 
+```   
+  
+## Reports    
+### Report Format    
+### Set Report Format    
+### Get Report Format  
+### Profile Formats      
+### Set Profile Format    
+### Get Profile Format  
+### Report Submission  
+### Report Edits  
+### Mass Report Retrieval  
+### Profile Submission  
+### Profile Edits  
+### Profile Retrieval  
+### Mass Profile Retrieval  
