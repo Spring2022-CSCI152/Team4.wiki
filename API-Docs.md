@@ -48,6 +48,19 @@ This page documents the API endpoints included in this project. The contain the 
 
 <hr>
 
+  
+### NOTICE:  
+  
+WHEN MAKING ANY REQUEST OTHER THAN BUSINESS REGISTRATION OR LOGIN, YOU MUST ALWAYS SUBMIT THE FOLLOWING THAT WAS PROVIDED TO YOU AS A RESULT OF THE BUSINESS_REGISTRATION OR LOGIN REQUEST:
+```json
+    "token": "a13451d11b8837f60d0ab1870084b9f5168fe21d8c17e4ae299484c60c6440a0",
+    "accountId": {
+        "accountIdString": "29c1563b-1d7b-4a63-bb12-5691592af0cb",
+        "email": "someEmail",
+        "businessId": 100
+    }
+```  
+  
 ## Accounts  
   
 ### Registration  
