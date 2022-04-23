@@ -42,7 +42,9 @@ This page documents the API endpoints included in this project. The contain the 
     * [Profile Edits](#profile-edits)  
     * [Profile Retrieval](#profile-retrieval)  
     * [Mass Profile Retrieval](#mass-profile-retrieval)
-* Images
+* [Images](#images)  
+    * [Save Image](#save-image)  
+    * [Get Image](#get-image)  
 
 <hr>
 
@@ -689,3 +691,48 @@ HTTP 200 OK, Or HTTP 500 Error
 ### Profile Edits  
 ### Profile Retrieval  
 ### Mass Profile Retrieval  
+## Images  
+### Save Image  
+**Description:**  
+Saving Images is handled separately from the other profile functions. This is due to the nature of the facial recognition program. The images will be stored in the same local machine that the facial recognition program is ran from. To provide more information with the image, it must be converted to a base64 encoded string. To allow json serialization, it is recommended to also encode it in UTF-8. The other information fields are used to index the 
+image in the 'Image' database.  
+  
+```json  
+PATH:  
+/save_image
+  
+METHOD:  
+POST 
+  
+BODY:  
+{  
+  "image": base64_string_UTF-8_Encoded,
+  "profile_id": "someId", 
+  "business_id": some_business_id,
+  "file_name": "suspect_image1.png"
+}  
+  
+RESPONSE:
+HTTP 200 OK  
+``` 
+ 
+### Get Image  
+**Description:** To display an image on the front end, the user will need to be able to retrieve an image from the image server. All that is needed to retrieve the image is the respective business_id and profile_id that was submitted with the image initially.  
+NOTE: Due to last second development, the auth requirements were forgone and thus a token and accountId are not needed for interaction with this server.  
+  
+```json  
+PATH:  
+/get_image
+  
+METHOD:  
+GET 
+  
+BODY:  
+{  
+  "profile_id": "someId", 
+  "business_id": some_business_id,
+}  
+  
+RESPONSE:
+IMAGE 
+``` 
