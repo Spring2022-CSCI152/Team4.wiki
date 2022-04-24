@@ -32,7 +32,7 @@ This page documents the API endpoints included in this project. The contain the 
     * [Report Formats](#report-format)  
         * [Set Report Format](#set-report-format)  
         * [Get Report Format](#get-report-format)  
-    * [Profile Formats](#pofile-format)    
+    * [Profile Formats](#profile-formats)    
         * [Set Profile Format](#set-profile-format)  
         * [Get Profile Format](#get-profile-format)  
     * [Report Submission](#report-submission)  
