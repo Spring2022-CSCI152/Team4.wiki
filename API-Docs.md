@@ -693,6 +693,52 @@ HTTP 200 OK, Or HTTP 500 Error
 ## Reports    
 ### Report Format    
 ### Set Report Format    
+  
+**Description:** 
+By default, each business is initialized with an empty report format. Thus during registration it is recommended to have the client fill out a "Report Format" form. To do so, the HTTP Body must include the standard identifiers, as well as a JSON Object labeled "reportFormat" with the desired fields.
+All fields not desired are to be assigned false.  
+  
+```json  
+PATH:  
+api/v1/reports/set_report_format  
+
+METHOD:
+POST  
+  
+BODY
+{
+    "token": "87a06f03946c8c20fc92163af9517d9ef71e0046696b7823579f3ef12e94e96a",
+    "accountId": {
+        "accountIdString": "3960ab55-a7ad-46dd-998f-0f13c7316caf",
+        "email": "someEmail",
+        "businessId": 100
+    },
+    "reportFormat": {
+        "businessId": 100,
+        "reportId" : true,
+        "profiles" : true,
+        "date": true,
+        "time": true,
+        "author": true,
+        "type": true,
+        "box1" :true,
+        "box1Name": "Source of Activity",
+        "box2": true,
+        "box2Name":"Investigation",
+        "box3": true,
+        "box3Name": "Resolution",
+        "box4": true,
+        "box4Name": "Conclusion",
+        "box5": true,
+        "box5Name": "Dispositional Information",
+        "attachments": true,
+        "changeLog": true
+    }
+}  
+  
+RESPONSE:
+HTTP Status 200 OK
+```
 ### Get Report Format  
 ### Profile Formats      
 ### Set Profile Format    
