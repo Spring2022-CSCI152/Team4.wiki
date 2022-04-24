@@ -860,6 +860,80 @@ RESPONSE:
 ```  
 
 ### Report Submission  
+  
+**Description:**  
+The user will be able to submit and store a report for later use. Each report may contain 0 or more attached profiles. If the profile does not have an assigned id, the server will generate one for it. This also goes for the report id. As always submit the required identification fields, as well as any pertinent data to the report.  
+  
+```json  
+PATH:
+api/v1/reports/save_report
+
+METHOD:
+POST
+
+BODY: {
+    "token": "87a06f03946c8c20fc92163af9517d9ef71e0046696b7823579f3ef12e94e96a",
+    "accountId": {
+        "accountIdString": "3960ab55-a7ad-46dd-998f-0f13c7316caf",
+        "email": "someEmail",
+        "businessId": 100
+    },
+    "profileList": [
+            {   
+                "profileId": {
+                    "businessId": 100,
+                    "profileId": null
+                },
+                "name": "Weak Sauce",
+                "status": "banned",
+                "address":{
+                    "street1": "Not this street",
+                    "street2": "Not that street",
+                    "city": "Fresno",
+                    "state": "CA",
+                    "zipCode": 93777
+                },
+                "banDuration": {
+                    "start": "2022-04-19T23:44:02.686+00:00",
+                    "end": "2022-05-19T23:44:02.686+00:00"
+                },
+                "attributes": {
+                    "dob": "2022-04-19T23:44:02.686+00:00",
+                    "ageRange": "30-40",
+                    "sex": "please",
+                    "eyeColor": "black",
+                    "hairColor": "Bald",
+                    "height": "Why Do you Need to Know?",
+                    "weight": 160,
+                    "race": "Daytona 500"
+                },
+                "imageName": "something.png",
+                "involvment": "suspect",
+                "reports": []
+            }
+    ],
+    "report":{
+        "reportId": {
+            "businessId": 100,
+            "reportId": null
+        },
+        "date": "2022-06-13T23:44:02.686+00:00",
+        "time": "14:33",
+        "author": "FirstName LastName",
+        "type": "shortage",
+        "box1": "They did a very bad horrible thing!",
+        "box2": "Footage shows this!",
+        "box3": "none",
+        "box4": "",
+        "box5": "",
+        "changeLog": ["Foo changed this at 14:33 on 4-31-22"]
+    }
+}
+
+RESPONSE:
+HTTP STATUS 200 OK
+
+```
 ### Report Edits  
 ### Mass Report Retrieval  
   
