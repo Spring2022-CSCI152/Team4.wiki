@@ -786,8 +786,79 @@ RESPONSE:
 ```  
 
 ### Profile Formats      
-### Set Profile Format    
+### Set Profile Format  
+  
+**Description:**  
+The client is allowed to set which fields they would like to track data for on a profile. Each Business account will initialized with an empty Profile Format, so it is recommended to have this set during the registration process.  
+  
+```json
+PATH
+api/v1/reports/set_profile_format
+
+METHOD:
+POST
+
+BODY:
+{
+    "token": "ba7a95e83564895750a2a0fc909efe5dfbc11fe4504c9953a66735afc449f167",
+    "accountId": {
+        "accountIdString": "973263fd-822b-42c5-bd1b-8b9ea6da8c6d",
+        "email": "someEmail",
+        "businessId": 100
+    },
+    "profileFormat":{
+        "businessId" : 100,
+        "name": true,
+        "status": true,
+        "address": true,
+        "banDuration": true,
+        "attributes" : true,
+        "imageName": true,
+        "involvement": true,
+        "reports": true
+    }
+}
+
+RESPONSE:
+HTTP STATUS 200 OK
+
+```  
 ### Get Profile Format  
+  
+**Description:**  
+Returns the Profile fields that are tracked by the business.
+
+```json  
+PATH:
+api/v1/reports/get_profile_format
+
+METHOD:
+GET
+
+BODY:
+{
+    "token": "ba7a95e83564895750a2a0fc909efe5dfbc11fe4504c9953a66735afc449f167",
+    "accountId": {
+        "accountIdString": "973263fd-822b-42c5-bd1b-8b9ea6da8c6d",
+        "email": "someEmail",
+        "businessId": 100
+    }
+}
+
+RESPONSE:
+{
+    "businessId": 100,
+    "name": true,
+    "status": true,
+    "address": true,
+    "banDuration": true,
+    "attributes": true,
+    "imageName": true,
+    "involvement": true,
+    "reports": true
+}  
+```  
+
 ### Report Submission  
 ### Report Edits  
 ### Mass Report Retrieval  
