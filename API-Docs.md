@@ -871,7 +871,8 @@ api/v1/reports/save_report
 METHOD:
 POST
 
-BODY: {
+BODY: 
+{
     "token": "87a06f03946c8c20fc92163af9517d9ef71e0046696b7823579f3ef12e94e96a",
     "accountId": {
         "accountIdString": "3960ab55-a7ad-46dd-998f-0f13c7316caf",
