@@ -796,6 +796,8 @@ RESPONSE:
 In general, when a user logs in, they will be presented with a list of the Most Recent reports. After some time, a business will generally have 
 several reports, and thus the output is separated into pages. Some additional fields are required, i.e. Page Number (starting at 0), Page size, and Sort Properties. Sort properties sort by a given key value, and order by ASC or DESC.  
   
+**NOTE** Result filtering based on property is planned and will be implemented at a later date  
+
 ```json   
 PATH:
 api/v1/reports/get_reports   
