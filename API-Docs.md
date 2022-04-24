@@ -791,6 +791,148 @@ RESPONSE:
 ### Report Submission  
 ### Report Edits  
 ### Mass Report Retrieval  
+  
+**Description:** 
+In general, when a user logs in, they will be presented with a list of the Most Recent reports. After some time, a business will generally have 
+several reports, and thus the output is separated into pages. Some additional fields are required, i.e. Page Number (starting at 0), Page size, and Sort Properties. Sort properties sort by a given key value, and order by ASC or DESC.  
+  
+```json   
+PATH:
+api/v1/reports/get_reports   
+  
+METHOD: 
+GET  
+  
+BODY:  
+{
+    "token": "87a06f03946c8c20fc92163af9517d9ef71e0046696b7823579f3ef12e94e96a",
+    "accountId": {
+        "accountIdString": "3960ab55-a7ad-46dd-998f-0f13c7316caf",
+        "email": "someEmail",
+        "businessId": 100
+    },
+    "page": 1,
+    "size": 2,
+    "sort": null,
+    "sortProperties": {
+        "date": "ASC"
+    }
+    
+}  
+  
+RESPONSE:  
+  
+{
+    "content": [
+        {
+            "reportId": {
+                "businessId": 100,
+                "reportId": "bd79436d-a36a-4184-9b9e-975b8b337f75"
+            },
+            "profiles": [
+                {
+                    "profileId": {
+                        "businessId": 100,
+                        "profileId": "da6db9e9-1ecc-4ea7-a25f-09481d707d58"
+                    },
+                    "name": null,
+                    "status": null,
+                    "address": null,
+                    "banDuration": null,
+                    "attributes": null,
+                    "imageName": null,
+                    "involvement": null,
+                    "reports": [
+                        "bd79436d-a36a-4184-9b9e-975b8b337f75"
+                    ],
+                    "profileIdString": "da6db9e9-1ecc-4ea7-a25f-09481d707d58",
+                    "businessId": 100
+                }
+            ],
+            "date": "2022-05-13T23:44:02.686+00:00",
+            "time": "14:33",
+            "author": "FirstName LastName",
+            "type": "shortage",
+            "box1": "They did a very bad horrible thing!",
+            "box2": "Footage shows this!",
+            "box3": "none",
+            "box4": "",
+            "box5": "",
+            "changeLog": [
+                "Foo changed this at 14:33 on 4-31-22"
+            ],
+            "reportIdString": "bd79436d-a36a-4184-9b9e-975b8b337f75",
+            "businessId": 100
+        },
+        {
+            "reportId": {
+                "businessId": 100,
+                "reportId": "011384d7-5a9a-4304-94b0-37322d46d0bc"
+            },
+            "profiles": [
+                {
+                    "profileId": {
+                        "businessId": 100,
+                        "profileId": "2cbb4033-7037-418d-9cfe-f7e006210d9d"
+                    },
+                    "name": null,
+                    "status": null,
+                    "address": null,
+                    "banDuration": null,
+                    "attributes": null,
+                    "imageName": null,
+                    "involvement": null,
+                    "reports": [
+                        "011384d7-5a9a-4304-94b0-37322d46d0bc"
+                    ],
+                    "profileIdString": "2cbb4033-7037-418d-9cfe-f7e006210d9d",
+                    "businessId": 100
+                }
+            ],
+            "date": "2022-06-13T23:44:02.686+00:00",
+            "time": "14:33",
+            "author": "FirstName LastName",
+            "type": "shortage",
+            "box1": "They did a very bad horrible thing!",
+            "box2": "Footage shows this!",
+            "box3": "none",
+            "box4": "",
+            "box5": "",
+            "changeLog": [
+                "Foo changed this at 14:33 on 4-31-22"
+            ],
+            "reportIdString": "011384d7-5a9a-4304-94b0-37322d46d0bc",
+            "businessId": 100
+        }
+    ],
+    "pageable": {
+        "sort": {
+            "empty": false,
+            "sorted": true,
+            "unsorted": false
+        },
+        "offset": 2,
+        "pageSize": 2,
+        "pageNumber": 1,
+        "unpaged": false,
+        "paged": true
+    },
+    "totalPages": 2,
+    "totalElements": 4,
+    "last": true,
+    "size": 2,
+    "number": 1,
+    "sort": {
+        "empty": false,
+        "sorted": true,
+        "unsorted": false
+    },
+    "numberOfElements": 2,
+    "first": false,
+    "empty": false
+}     
+
+```
 ### Profile Submission  
 ### Profile Edits  
 ### Profile Retrieval  
