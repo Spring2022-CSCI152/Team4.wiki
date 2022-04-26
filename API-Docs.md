@@ -227,10 +227,10 @@ The user will logout using the same authentication credentials they use for all 
   
 ```json  
 PATH: 
-api/v1/account/logout  
+api/v1/accounts/logout  
 
 METHOD:
-POST
+PUT
 
 BODY:
 {
@@ -296,7 +296,7 @@ If the user is an admin, they can retrieve another admin accounts info. In addit
   
 ```json  
 PATH:
-api/v1/accounts/get_admin_account_info
+api/v1/accounts/get_other_account_info
 
 METHOD:
 GET
