@@ -491,7 +491,7 @@ BODY:
         "email": "newEmailEmp",
         "businessId": 100
     },
-    "permissions": ["CR", "DR", "ER", "CU", "DU"]
+    "permissions": ["REPORT_CREATE", "REPORT_DELETE", "REPORT_EDIT", "UPDATE_CREATE", "UPDATE_DELETE"]
 }
 
 
@@ -511,11 +511,11 @@ RESPONSE:
         "businessId": 100
     },
     "permissionsList": [
-        "CR",
-        "ER",
-        "DR",
-        "CU",
-        "DU"
+        "REPORT_CREATE", 
+        "REPORT_DELETE", 
+        "REPORT_EDIT", 
+        "UPDATE_CREATE", 
+        "UPDATE_DELETE"
     ],
     "accountIdString": "334ff6ae-ca75-4e37-a0b6-3a704e3078c6"
 }
