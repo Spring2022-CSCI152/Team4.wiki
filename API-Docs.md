@@ -19,7 +19,7 @@ This page documents the API endpoints included in this project. The contain the 
         * [Logout](#logout)  
     * [Management](#management)  
         * [Account Info](#get-account-info)  
-        * [Admin Account Info](#admin-account-info)
+        * [Other Account Info](#other-account-info)
         * [Employee Account Info](#employee-account-info) 
         * [Updating Other Accounts](#updating-other-accounts)  
         * [Update Admin Account](#update-admin-account)  
@@ -289,11 +289,11 @@ RESPONSE:
 }
 ```
   
-### Admin Account Info  
+### Other Account Info
   
 **Description:**  
-If the user is an admin, they can retrieve another admin accounts info. In addition to the base request parameters, a targetId field will be required as well. This field contains the same accountIdString, email, and businessId fields the accountId field requires. The targeted accountIdString field is allowed to be null.  
-  
+If a user has the required permission, they can get the account information of other accounts. By default all admin accounts have this permission. 
+
 ```json  
 PATH:
 api/v1/accounts/get_other_account_info
@@ -335,53 +335,6 @@ RESPONSE:
     "accountIdString": "5b1cc20e-a352-4c9f-82ba-b38ba8055b9a"
 }
 ```  
-### Employee Account Info  
-
-**Description:** 
-If the user is an Admin, they will be able to access an Employee Accounts information, except the password. Using the same parameters as the Admin Account Info request above, they will be returned the respective information  
-  
-```json  
-PATH:
-api/v1/accounts/get_employee_account_info
-
-METHOD:
-GET
-
-BODY:
-{
-    "token": "fe5604d7b3888aca548863852517770cb1b5221909241de6ba05785ab1069671",
-    "accountId": {
-        "accountIdString": "b8182d03-59da-4387-a1c7-62ce67379c85",
-        "email": "someEmail",
-        "businessId": 100
-    },
-    "targetId": {
-        "accountIdString": null,
-        "email": "newEmailEmp",
-        "businessId": 100
-    }
-}
-
-RESPONSE:
-{
-    "businessId": 100,
-    "email": "newEmailEmp",
-    "password": null,
-    "firstName": "newFirstNameEmp",
-    "lastName": "newLastNameEmp",
-    "timestamp": "2022-04-14T04:04:59.473+00:00",
-    "jobTitle": "newAdminEmp",
-    "token": null,
-    "accountId": {
-        "accountIdString": "3e554894-e161-4e7f-afcd-05de77c24091",
-        "email": "newEmailEmp",
-        "businessId": 100
-    },
-    "permissionsList": [],
-    "accountIdString": "3e554894-e161-4e7f-afcd-05de77c24091"
-}  
-```
-
 ### Updating Other Accounts  
   
 **Description:**  
