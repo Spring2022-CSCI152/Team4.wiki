@@ -20,7 +20,7 @@ This page documents the API endpoints included in this project. The contain the 
     * [Management](#management)  
         * [Account Info](#get-account-info)  
         * [Other Account Info](#other-account-info)
-        * [Employee Account Info](#employee-account-info) 
+        * [All Other Accounts Info](#all-other-accounts) 
         * [Updating Other Accounts](#updating-other-accounts)  
         * [Update Admin Account](#update-admin-account)  
         * [Update Employee Account](#update-employee-account)  
@@ -334,6 +334,65 @@ RESPONSE:
     },
     "accountIdString": "5b1cc20e-a352-4c9f-82ba-b38ba8055b9a"
 }
+```  
+
+### All Other Accounts Info  
+  
+**Description:**  
+For certain functions, a user may want quick access to all other accounts connected to their business.  
+  
+```json
+PATH:
+api/v1/accounts/get_accounts
+
+METHOD:
+GET  
+  
+BODY:
+{
+    "token": "c8b2e18a1eb05351e48dc95db9372f891aefbba3f16a7b16a1a46e4209b52e0b",
+    "accountId": {
+        "accountIdString": "9d57b48e-e2cc-4542-9296-74803d7ca102",
+        "email": "someEmail",
+        "businessId": 100
+    }
+}
+
+RESPONSE:
+[
+    {
+        "businessId": 100,
+        "email": "someEmail",
+        "password": null,
+        "firstName": "FirstName",
+        "lastName": "LastName",
+        "timestamp": "2022-04-26T23:17:17.676+00:00",
+        "jobTitle": "Admin",
+        "token": null,
+        "accountId": {
+            "accountIdString": "9d57b48e-e2cc-4542-9296-74803d7ca102",
+            "email": "someEmail",
+            "businessId": 100
+        },
+        "accountIdString": "9d57b48e-e2cc-4542-9296-74803d7ca102"
+    },
+    {
+        "businessId": 100,
+        "email": "newEmail",
+        "password": null,
+        "firstName": "newFirstName",
+        "lastName": "newLastName",
+        "timestamp": "2022-04-27T00:22:37.803+00:00",
+        "jobTitle": "newAdmin",
+        "token": null,
+        "accountId": {
+            "accountIdString": "dafdb3fb-f8c9-449c-9650-28b21b94d2fe",
+            "email": "newEmail",
+            "businessId": 100
+        },
+        "accountIdString": "dafdb3fb-f8c9-449c-9650-28b21b94d2fe"
+    }
+]
 ```  
 ### Updating Other Accounts  
   
