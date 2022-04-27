@@ -1,9 +1,5 @@
 # API Documentation  
   
-# **!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!NOTICE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!**
-  
-## GOBLIN BRAIN REFACTORED HECKA MUCH ON THE SERVER, MANY API DOCS ARE NOW OUTDATED, SORRY, WILL UPDATE SOON  
-
 ## Description:  
 This page documents the API endpoints included in this project. The contain the relative path, Method, Body, Parameters, and expected Response Bodies.
 
