@@ -397,64 +397,53 @@ RESPONSE:
 ### Updating Other Accounts  
   
 **Description:**  
-Admins have the ability to update other accounts and their information.   
+If a user has the permission, or is an admin, they can update another accounts information. This is useful for updating a name change, position change, or even a password change  
   
 ```json
 PATH:
-api/v1/accounts/update_account_info_from_admin
+api/v1/accounts/update_other_account
 
 METHOD:
-POST
+PUT
 
 BODY:
 {
-    "token": "5ad8c15c4fa8ff4b338b06524a6e72aaaf2627e9dcc877bf4d34e60edc8ebb1a",
+    "token": "c6f1f9385c117ff6be9eaf6b92fed0918a58f7b3652349013f53604715381069",
     "accountId": {
-        "accountIdString": "4813ac92-22a4-4ab6-b387-8374dbf6ed8e",
+        "accountIdString": "c76ce0d6-0c0f-44dc-9fb4-ea823c8018c6",
         "email": "someEmail",
         "businessId": 100
     },
     "targetId": {
-        "accountIdString": "06884ecb-3fcd-464a-8645-b97442971337",
-        "email": "newEmailEmp",
+        "accountIdString": "a98c8937-112a-4218-9d8e-e74999880fd9",
+        "email": "newEmail",
         "businessId": 100
     },
-    "password": "updatedEmpPassword",
-    "firstName": "updatedEmpFirstName",
-    "lastName": "updatedEmpLastName",
-    "jobTitle": "Updated Emp Title"
+    "firstName": "Malee",
+    "lastName": "Seechan",
+    "password": "My new Password",
+    "jobTitle": "Front-End Dev"
 }
 
 RESPONSE:
 {
     "businessId": 100,
-    "email": "newEmailEmp",
+    "email": "newEmail",
     "password": null,
-    "firstName": "updatedEmpFirstName",
-    "lastName": "updatedEmpLastName",
-    "timestamp": "2022-04-14T06:42:03.764+00:00",
-    "jobTitle": "Updated Emp Title",
+    "firstName": "Malee",
+    "lastName": "Seechan",
+    "timestamp": "2022-04-27T00:38:10.728+00:00",
+    "jobTitle": "Front-End Dev",
     "token": null,
     "accountId": {
-        "accountIdString": "06884ecb-3fcd-464a-8645-b97442971337",
-        "email": "newEmailEmp",
+        "accountIdString": "a98c8937-112a-4218-9d8e-e74999880fd9",
+        "email": "newEmail",
         "businessId": 100
     },
-    "permissionsList": [],
-    "accountIdString": "06884ecb-3fcd-464a-8645-b97442971337"
+    "accountIdString": "a98c8937-112a-4218-9d8e-e74999880fd9"
 }
 ``` 
 
-### Update Admin Account  
-
-**Description:**  
-An Admin can update their own account information with the following.  
-  
-### Update Employee Account  
-  
-**Description:**  
-Just as Admins, Employees can update their own account information  
-  
 ### Update Permissions  
   
 **Description:**  
