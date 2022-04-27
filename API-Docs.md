@@ -448,20 +448,28 @@ RESPONSE:
 An Admin can update the permissions of an employee account. Permissions are as follows:  
 Permission Code | Description  
 ---|---   
-CR | Create Reports
-ER | Edit Reports
-DR | Delete Reports
-CU | Create Updates
-EU | Edit Updates
-DU | Delete Updates
-CA | Create Attachments
-DA | Delete Attachments
-CI | Create Images
-EI | Edit Images
-CP | Create Profiles
-EP | Edit Profiles
-DP | Delete Profiles
-EN | Enable/Disable Notifications
+REPORT_CREATE | Create Reports
+REPORT_EDIT | Edit Reports
+REPORT_DELETE | Delete Reports  
+REPORT_FORMAT | Set the Report Format for the business
+UPDATE_CREATE | Create Updates
+UPDATE_EDIT | Edit Updates
+UPDATE_DELETE | Delete Updates
+ATTACHMENTS_CREATE | Create Attachments
+ATTACHMENTS_DELETE | Delete Attachments
+IMAGES_CREATE | Create Images
+IMAGES_EDIT | Edit Images
+PROFILES_CREATE | Create Profiles
+PROFILES_EDIT | Edit Profiles
+PROFILES_DELETE | Delete Profiles  
+PROFILES_FORMAT | Set the Profile format for the business
+NOTIFICATIONS_EDIT | Enable/Disable Notifications  
+ACCOUNTS_REGISTER | Register other accounts  
+ACCOUNTS_PROMOTE | Promote other accounts  
+ACCOUNTS_DEMOTE | Demote other accounts  
+ACCOUNTS_VIEW | View other accounts info  
+ACCOUNTS_UPDATE | Update other accounts info  
+PERMISSIONS_EDIT | Edit an employees permissions
   
 ```json  
 PATH:
