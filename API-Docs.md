@@ -986,6 +986,142 @@ HTTP STATUS 200 OK
 
 ```
 ### Report Edits  
+**Description:**  
+When new information comes to light, a user may update a report 
+
+```json
+PATH:
+api/v1/reports/edit_report
+
+METHOD:
+POST
+
+BODY: 
+{
+    "token": "dd57715b2d0b0eb216df128a115edcb887dfd4d6ca5deb647b70c9e143076249",
+    "accountId": {
+        "accountIdString": "94112ff4-b3da-4a5a-b5c0-3df11edd2efa",
+        "email": "someEmail",
+        "businessId": 100
+    },
+    "profileList": [
+            {   
+                "profileId": {
+                    "businessId": 100,
+                    "profileId": "50a10ae5-de94-4e03-a6d3-6d42e882d848"
+                },
+                "name": "JD, Jospeh Dante",
+                "status": "guest concern",
+                "address": {
+                    "street1": "Bulldog Ln",
+                    "street2": "Not that street",
+                    "city": "Fresno",
+                    "state": "CA",
+                    "zipCode": 93726
+                },
+                "banDuration": {
+                    "start": "2022-04-18",
+                    "end": "2022-05-18"
+                },
+                "attributes": {
+                    "dob": "2022-04-18",
+                    "ageRange": "30-40",
+                    "sex": "Male",
+                    "eyeColor": "black",
+                    "hairColor": "Bald",
+                    "height": "Why Do you Need to Know?",
+                    "weight": 160,
+                    "race": "Daytona 500"
+                },
+                "imageName": "something.png",
+                "involvement": "suspect",
+                "reports": [
+                   "7f2ec088-e089-4927-84e0-9e5b87dfe9b3"
+                ],
+                "businessId": 100,
+                "profileIdString": "50a10ae5-de94-4e03-a6d3-6d42e882d848"
+            }
+    ],
+    "report":{
+        "reportId": {
+            "businessId": 100,
+            "reportId": "7f2ec088-e089-4927-84e0-9e5b87dfe9b3"
+        },
+        "date": "2022-06-17T23:44:02.686+00:00",
+        "time": "19:33",
+        "author": "FirstName LastName",
+        "type": "shortage",
+        "box1": "They did a very bad horrible thing!",
+        "box2": "Footage shows this!",
+        "box3": "none",
+        "box4": "",
+        "box5": "",
+        "changeLog": ["Foo changed this at 14:33 on 4-31-22"]
+    }
+}
+
+RESPONSE:
+{
+    "reportId": {
+        "businessId": 100,
+        "reportId": "7f2ec088-e089-4927-84e0-9e5b87dfe9b3"
+    },
+    "profiles": [
+        {
+            "profileId": {
+                "businessId": 100,
+                "profileId": "50a10ae5-de94-4e03-a6d3-6d42e882d848"
+            },
+            "name": "JD, Jospeh Dante",
+            "status": "guest concern",
+            "address": {
+                "street1": "Bulldog Ln",
+                "street2": "Not that street",
+                "city": "Fresno",
+                "state": "CA",
+                "zipCode": 93726
+            },
+            "banDuration": {
+                "start": "2022-04-18T00:00:00.000+00:00",
+                "end": "2022-05-18T00:00:00.000+00:00"
+            },
+            "attributes": {
+                "dob": "2022-04-18T00:00:00.000+00:00",
+                "ageRange": "30-40",
+                "sex": "Male",
+                "eyeColor": "black",
+                "hairColor": "Bald",
+                "height": "Why Do you Need to Know?",
+                "weight": 160,
+                "race": "Daytona 500"
+            },
+            "imageName": "something.png",
+            "involvement": "suspect",
+            "reports": [
+                "7f2ec088-e089-4927-84e0-9e5b87dfe9b3",
+                "7f2ec088-e089-4927-84e0-9e5b87dfe9b3"
+            ],
+            "businessId": 100,
+            "profileIdString": "50a10ae5-de94-4e03-a6d3-6d42e882d848"
+        }
+    ],
+    "date": "2022-06-17T23:44:02.686+00:00",
+    "time": "19:33",
+    "author": "FirstName LastName",
+    "type": "shortage",
+    "box1": "They did a very bad horrible thing!",
+    "box2": "Footage shows this!",
+    "box3": "none",
+    "box4": "",
+    "box5": "",
+    "changeLog": [
+        "Foo changed this at 14:33 on 4-31-22",
+        "Timestamp: 2022-04-28 22:16:20.6059765, Author: FirstName LastName"
+    ],
+    "businessId": 100,
+    "reportIdString": "7f2ec088-e089-4927-84e0-9e5b87dfe9b3"
+}
+``` 
 ### Mass Report Retrieval  
   
 **Description:** 
@@ -1033,13 +1169,11 @@ RESPONSE:
                         "businessId": 100,
                         "profileId": "da6db9e9-1ecc-4ea7-a25f-09481d707d58"
                     },
-                    "name": null,
-                    "status": null,
-                    "address": null,
-                    "banDuration": null,
-                    "attributes": null,
-                    "imageName": null,
-                    "involvement": null,
+                    "street1": "Not this street",
+                    "street2": "Not that street",
+                    "city": "Fresno",
+                    "state": "CA",
+                    "zipCode": 93777
                     "reports": [
                         "bd79436d-a36a-4184-9b9e-975b8b337f75"
                     ],
@@ -1073,13 +1207,11 @@ RESPONSE:
                         "businessId": 100,
                         "profileId": "2cbb4033-7037-418d-9cfe-f7e006210d9d"
                     },
-                    "name": null,
-                    "status": null,
-                    "address": null,
-                    "banDuration": null,
-                    "attributes": null,
-                    "imageName": null,
-                    "involvement": null,
+                    "street1": "Not this street",
+                    "street2": "Not that street",
+                    "city": "Fresno",
+                    "state": "CA",
+                    "zipCode": 93777
                     "reports": [
                         "011384d7-5a9a-4304-94b0-37322d46d0bc"
                     ],
