@@ -1102,6 +1102,9 @@ api/v1/reports/get_profile/{profile_id}  // {profile_id} is to be replaced by th
 EXAMPLE PATH:
 /api/v1/reports/get_profile/bd4b4e84-3ba5-4837-b544-7da8c77ed0dc  
   
+METHOD:
+GET
+
 BODY:
 {
     "token": "af4a16052fb5c923f4d5e38bb5ee7aeec91944b40840aaf5857372cabd2f6d1b",
@@ -1162,6 +1165,10 @@ NOTE: Pagination is not currently enabled, but is planned
 PATH:
 /api/v1/reports/get_profiles  
   
+METHOD:
+GET
+
+
 BODY:  
 {
     "token": "af4a16052fb5c923f4d5e38bb5ee7aeec91944b40840aaf5857372cabd2f6d1b",
