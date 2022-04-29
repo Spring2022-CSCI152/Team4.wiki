@@ -570,7 +570,7 @@ PATH:
 api/v1/accounts/promote
 
 METHOD:
-POST
+PUT
 
 BODY:
 {
@@ -617,7 +617,7 @@ PATH:
 /api/v1/accounts/demote
 
 METHOD:
-POST
+PUT
 
 BODY:
 {
