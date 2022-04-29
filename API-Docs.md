@@ -35,7 +35,6 @@ This page documents the API endpoints included in this project. The contain the 
     * [Report Submission](#report-submission)  
     * [Report Edits](#report-edits)   
     * [Mass Report Retrieval](#mass-report-retrieval)  
-    * [Profile Submission](#profile-submission)  
     * [Profile Edits](#profile-edits)  
     * [Profile Retrieval](#profile-retrieval)  
     * [Mass Profile Retrieval](#mass-profile-retrieval)
@@ -388,6 +387,50 @@ RESPONSE:
     }
 ]
 ```  
+### Updating Account  
+  
+**Description:** 
+Each user can update their own information. This endpoint allows this.  
+  
+```json
+PATH:
+api/v1/accounts/update_info
+
+METHOD:
+PUT
+
+BODY:
+{
+    "token": "c6f1f9385c117ff6be9eaf6b92fed0918a58f7b3652349013f53604715381069",
+    "accountId": {
+        "accountIdString": "c76ce0d6-0c0f-44dc-9fb4-ea823c8018c6",
+        "email": "someEmail",
+        "businessId": 100
+    },
+    "firstName": "Malee",
+    "lastName": "Seechan",
+    "password": "My new Password",
+    "jobTitle": "Front-End Dev"
+}
+
+RESPONSE:
+{
+    "businessId": 100,
+    "email": "someEmail",
+    "password": null,
+    "firstName": "Malee",
+    "lastName": "Seechan",
+    "timestamp": "2022-04-29T03:55:16.632+00:00",
+    "jobTitle": "Front-End Dev",
+    "token": null,
+    "accountId": {
+        "accountIdString": "215c3285-3f0f-4173-8f44-b5fe10a6d918",
+        "email": "someEmail",
+        "businessId": 100
+    },
+    "accountIdString": "215c3285-3f0f-4173-8f44-b5fe10a6d918"
+}
+```
 ### Updating Other Accounts  
   
 **Description:**  
@@ -395,7 +438,7 @@ If a user has the permission, or is an admin, they can update another accounts i
   
 ```json
 PATH:
-api/v1/accounts/update_other_account
+api/v1/accounts/update_other_info
 
 METHOD:
 PUT
@@ -472,7 +515,7 @@ PATH:
 api/v1/accounts/update_permissions
 
 METHOD:
-POST
+PUT
 
 BODY:
 {
@@ -1087,8 +1130,105 @@ RESPONSE:
 }     
 
 ```
-### Profile Submission  
+
 ### Profile Edits  
+  
+**Description:**  
+Users can update a profiles information when new information comes to light, or when the format changes and thus new information  
+is needed.  
+  
+```json  
+PATH: 
+api/v1/reports/update_profile 
+ 
+METHOD:
+PUT
+
+BODY:
+{
+    "token": "b57162fd595fe8f41f514458d507d738f23197645b952c78180e9f0cdb67e9d0",
+    "accountId": {
+        "accountIdString": "215c3285-3f0f-4173-8f44-b5fe10a6d918",
+        "email": "someEmail",
+        "businessId": 100
+    },
+    "profile": {
+        "profileId": {
+                "businessId": 100,
+                "profileId": "bd4b4e84-3ba5-4837-b544-7da8c77ed0dc"
+            },
+        "name": "JD, Jospeh Dante",
+        "status": "guest concern",
+        "address": {
+            "street1": "Bulldog Ln",
+            "street2": "Not that street",
+            "city": "Fresno",
+            "state": "CA",
+            "zipCode": 93726
+        },
+        "banDuration": {
+            "start": "2022-04-19",
+            "end": "2022-05-19"
+        },
+        "attributes": {
+            "dob": "2022-04-19",
+            "ageRange": "30-40",
+            "sex": "Male",
+            "eyeColor": "black",
+            "hairColor": "Bald",
+            "height": "Why Do you Need to Know?",
+            "weight": 160,
+            "race": "Daytona 500"
+        },
+        "imageName": "something.png",
+        "involvement": null,
+        "reports": [
+            "9f5a321b-07d7-4af4-98a3-82a4f4477dad"
+        ],
+        "businessId": 100,
+        "profileIdString": "bd4b4e84-3ba5-4837-b544-7da8c77ed0dc"
+    }
+}
+
+RESPONSE:  
+{
+    "profileId": {
+        "businessId": 100,
+        "profileId": "bd4b4e84-3ba5-4837-b544-7da8c77ed0dc"
+    },
+    "name": "JD, Jospeh Dante",
+    "status": "guest concern",
+    "address": {
+        "street1": "Bulldog Ln",
+        "street2": "Not that street",
+        "city": "Fresno",
+        "state": "CA",
+        "zipCode": 93726
+    },
+    "banDuration": {
+        "start": "2022-04-19T00:00:00.000+00:00",
+        "end": "2022-05-19T00:00:00.000+00:00"
+    },
+    "attributes": {
+        "dob": "2022-04-19T00:00:00.000+00:00",
+        "ageRange": "30-40",
+        "sex": "Male",
+        "eyeColor": "black",
+        "hairColor": "Bald",
+        "height": "Why Do you Need to Know?",
+        "weight": 160,
+        "race": "Daytona 500"
+    },
+    "imageName": "something.png",
+    "involvement": null,
+    "reports": [
+        "9f5a321b-07d7-4af4-98a3-82a4f4477dad"
+    ],
+    "businessId": 100,
+    "profileIdString": "bd4b4e84-3ba5-4837-b544-7da8c77ed0dc"
+}
+```  
+
 ### Profile Retrieval  
   
 **Description:**  
