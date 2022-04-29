@@ -1098,7 +1098,6 @@ RESPONSE:
             "imageName": "something.png",
             "involvement": "suspect",
             "reports": [
-                "7f2ec088-e089-4927-84e0-9e5b87dfe9b3",
                 "7f2ec088-e089-4927-84e0-9e5b87dfe9b3"
             ],
             "businessId": 100,
