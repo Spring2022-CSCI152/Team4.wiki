@@ -17,6 +17,7 @@ This page documents the API endpoints included in this project. The contain the 
         * [Account Info](#get-account-info)  
         * [Other Account Info](#other-account-info)
         * [All Other Accounts Info](#all-other-accounts) 
+        * [Updating Account](#updating-account)
         * [Updating Other Accounts](#updating-other-accounts)  
         * [Update Permissions](#update-permissions)  
         * [Promote Account](#promote-account)    
