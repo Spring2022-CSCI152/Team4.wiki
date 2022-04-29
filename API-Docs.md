@@ -991,10 +991,10 @@ When new information comes to light, a user may update a report
 
 ```json
 PATH:
-api/v1/reports/edit_report
+api/v1/reports/update_report
 
 METHOD:
-POST
+PUT
 
 BODY: 
 {
