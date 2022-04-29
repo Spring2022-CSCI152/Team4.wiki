@@ -1090,7 +1090,156 @@ RESPONSE:
 ### Profile Submission  
 ### Profile Edits  
 ### Profile Retrieval  
+  
+**Description:**  
+Users should be able to retrieve complete profile information from any of the profiles related to their given business account. This method
+allows for retrieval of a single profile by use of a profile_id
+  
+```json
+PATH:
+api/v1/reports/get_profile/{profile_id}  // {profile_id} is to be replaced by the actual id
+
+EXAMPLE PATH:
+/api/v1/reports/get_profile/bd4b4e84-3ba5-4837-b544-7da8c77ed0dc  
+  
+BODY:
+{
+    "token": "af4a16052fb5c923f4d5e38bb5ee7aeec91944b40840aaf5857372cabd2f6d1b",
+    "accountId": {
+        "accountIdString": "215c3285-3f0f-4173-8f44-b5fe10a6d918",
+        "email": "someEmail",
+        "businessId": 100
+    }
+}  
+  
+RESPONSE: 
+{
+    "profileId": {
+        "businessId": 100,
+        "profileId": "bd4b4e84-3ba5-4837-b544-7da8c77ed0dc"
+    },
+    "name": "Weak Sauce",
+    "status": "banned",
+    "address": {
+        "street1": "Not this street",
+        "street2": "Not that street",
+        "city": "Fresno",
+        "state": "CA",
+        "zipCode": 93777
+    },
+    "banDuration": {
+        "start": "2022-04-19",
+        "end": "2022-05-19"
+    },
+    "attributes": {
+        "dob": "2022-04-19",
+        "ageRange": "30-40",
+        "sex": "please",
+        "eyeColor": "black",
+        "hairColor": "Bald",
+        "height": "Why Do you Need to Know?",
+        "weight": 160,
+        "race": "Daytona 500"
+    },
+    "imageName": "something.png",
+    "involvement": null,
+    "reports": [
+        "9f5a321b-07d7-4af4-98a3-82a4f4477dad"
+    ],
+    "businessId": 100,
+    "profileIdString": "bd4b4e84-3ba5-4837-b544-7da8c77ed0dc"
+}
+```  
+  
+
 ### Mass Profile Retrieval  
+  
+**Description:**  
+When a user doesn't have a specific account to retrieve, and instead wants any number of them they can use this service.  
+NOTE: Pagination is not currently enabled, but is planned  
+  
+```json  
+PATH:
+/api/v1/reports/get_profiles  
+  
+BODY:  
+{
+    "token": "af4a16052fb5c923f4d5e38bb5ee7aeec91944b40840aaf5857372cabd2f6d1b",
+    "accountId": {
+        "accountIdString": "215c3285-3f0f-4173-8f44-b5fe10a6d918",
+        "email": "someEmail",
+        "businessId": 100
+    }
+}  
+  
+RESPONSE:  
+{
+    "content": [
+        {
+            "profileId": {
+                "businessId": 100,
+                "profileId": "bd4b4e84-3ba5-4837-b544-7da8c77ed0dc"
+            },
+            "name": "Weak Sauce",
+            "status": "banned",
+            "address": {
+                "street1": "Not this street",
+                "street2": "Not that street",
+                "city": "Fresno",
+                "state": "CA",
+                "zipCode": 93777
+            },
+            "banDuration": {
+                "start": "2022-04-19",
+                "end": "2022-05-19"
+            },
+            "attributes": {
+                "dob": "2022-04-19",
+                "ageRange": "30-40",
+                "sex": "please",
+                "eyeColor": "black",
+                "hairColor": "Bald",
+                "height": "Why Do you Need to Know?",
+                "weight": 160,
+                "race": "Daytona 500"
+            },
+            "imageName": "something.png",
+            "involvement": null,
+            "reports": [
+                "9f5a321b-07d7-4af4-98a3-82a4f4477dad"
+            ],
+            "businessId": 100,
+            "profileIdString": "bd4b4e84-3ba5-4837-b544-7da8c77ed0dc"
+        }
+    ],
+    "pageable": {
+        "sort": {
+            "empty": false,
+            "sorted": true,
+            "unsorted": false
+        },
+        "offset": 0,
+        "pageSize": 20,
+        "pageNumber": 0,
+        "paged": true,
+        "unpaged": false
+    },
+    "totalPages": 1,
+    "totalElements": 1,
+    "last": true,
+    "size": 20,
+    "number": 0,
+    "sort": {
+        "empty": false,
+        "sorted": true,
+        "unsorted": false
+    },
+    "numberOfElements": 1,
+    "first": true,
+    "empty": false
+}
+```  
+  
 ## Images  
 ### Save Image  
 **Description:**  
