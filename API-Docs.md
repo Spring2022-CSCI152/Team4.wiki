@@ -922,10 +922,11 @@ METHOD:
 POST
 
 BODY: 
+BODY: 
 {
-    "token": "87a06f03946c8c20fc92163af9517d9ef71e0046696b7823579f3ef12e94e96a",
+    "token": "dd57715b2d0b0eb216df128a115edcb887dfd4d6ca5deb647b70c9e143076249",
     "accountId": {
-        "accountIdString": "3960ab55-a7ad-46dd-998f-0f13c7316caf",
+        "accountIdString": "94112ff4-b3da-4a5a-b5c0-3df11edd2efa",
         "email": "someEmail",
         "businessId": 100
     },
@@ -935,23 +936,23 @@ BODY:
                     "businessId": 100,
                     "profileId": null
                 },
-                "name": "Weak Sauce",
-                "status": "banned",
-                "address":{
-                    "street1": "Not this street",
+                "name": "JD, Jospeh Dante",
+                "status": "guest concern",
+                "address": {
+                    "street1": "Bulldog Ln",
                     "street2": "Not that street",
                     "city": "Fresno",
                     "state": "CA",
-                    "zipCode": 93777
+                    "zipCode": 93726
                 },
                 "banDuration": {
-                    "start": "2022-04-19T23:44:02.686+00:00",
-                    "end": "2022-05-19T23:44:02.686+00:00"
+                    "start": "2022-04-18",
+                    "end": "2022-05-18"
                 },
                 "attributes": {
-                    "dob": "2022-04-19T23:44:02.686+00:00",
+                    "dob": "2022-04-18",
                     "ageRange": "30-40",
-                    "sex": "please",
+                    "sex": "Male",
                     "eyeColor": "black",
                     "hairColor": "Bald",
                     "height": "Why Do you Need to Know?",
@@ -959,8 +960,12 @@ BODY:
                     "race": "Daytona 500"
                 },
                 "imageName": "something.png",
-                "involvment": "suspect",
-                "reports": []
+                "involvement": "suspect",
+                "reports": [
+                   
+                ],
+                "businessId": 100,
+                "profileIdString": null
             }
     ],
     "report":{
@@ -968,8 +973,8 @@ BODY:
             "businessId": 100,
             "reportId": null
         },
-        "date": "2022-06-13T23:44:02.686+00:00",
-        "time": "14:33",
+        "date": "2022-06-17T23:44:02.686+00:00",
+        "time": "19:33",
         "author": "FirstName LastName",
         "type": "shortage",
         "box1": "They did a very bad horrible thing!",
@@ -977,12 +982,69 @@ BODY:
         "box3": "none",
         "box4": "",
         "box5": "",
-        "changeLog": ["Foo changed this at 14:33 on 4-31-22"]
+        "changeLog": []
     }
 }
 
 RESPONSE:
-HTTP STATUS 200 OK
+{
+    "reportId": {
+        "businessId": 100,
+        "reportId": "7f2ec088-e089-4927-84e0-9e5b87dfe9b3"
+    },
+    "profiles": [
+        {
+            "profileId": {
+                "businessId": 100,
+                "profileId": "50a10ae5-de94-4e03-a6d3-6d42e882d848"
+            },
+            "name": "JD, Jospeh Dante",
+            "status": "guest concern",
+            "address": {
+                "street1": "Bulldog Ln",
+                "street2": "Not that street",
+                "city": "Fresno",
+                "state": "CA",
+                "zipCode": 93726
+            },
+            "banDuration": {
+                "start": "2022-04-18T00:00:00.000+00:00",
+                "end": "2022-05-18T00:00:00.000+00:00"
+            },
+            "attributes": {
+                "dob": "2022-04-18T00:00:00.000+00:00",
+                "ageRange": "30-40",
+                "sex": "Male",
+                "eyeColor": "black",
+                "hairColor": "Bald",
+                "height": "Why Do you Need to Know?",
+                "weight": 160,
+                "race": "Daytona 500"
+            },
+            "imageName": "something.png",
+            "involvement": "suspect",
+            "reports": [
+                "7f2ec088-e089-4927-84e0-9e5b87dfe9b3"
+            ],
+            "businessId": 100,
+            "profileIdString": "50a10ae5-de94-4e03-a6d3-6d42e882d848"
+        }
+    ],
+    "date": "2022-06-17T23:44:02.686+00:00",
+    "time": "19:33",
+    "author": "FirstName LastName",
+    "type": "shortage",
+    "box1": "They did a very bad horrible thing!",
+    "box2": "Footage shows this!",
+    "box3": "none",
+    "box4": "",
+    "box5": "",
+    "changeLog": [
+        "Timestamp: 2022-04-28 22:16:20.6059765, Author: FirstName LastName"
+    ],
+    "businessId": 100,
+    "reportIdString": "7f2ec088-e089-4927-84e0-9e5b87dfe9b3"
+}
 
 ```
 ### Report Edits  
