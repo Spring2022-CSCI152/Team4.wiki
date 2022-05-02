@@ -1612,16 +1612,12 @@ NOTE: Due to last second development, the auth requirements were forgone and thu
   
 ```json  
 PATH:  
-/get_image
+/get_image/<business_id>/<profile_id>
   
 METHOD:  
-POST
+GET
   
 BODY:  
-{  
-  "profile_id": "someId", 
-  "business_id": some_business_id,
-}  
   
 RESPONSE:
 IMAGE 
