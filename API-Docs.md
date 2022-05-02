@@ -252,7 +252,7 @@ PATH:
 api/v1/accounts/my_account_info
 
 METHOD:
-GET
+POST
 
 BODY:
  {
@@ -293,7 +293,7 @@ PATH:
 api/v1/accounts/get_other_account_info
 
 METHOD:
-GET
+POST
 
 BODY:
 {
@@ -340,7 +340,7 @@ PATH:
 api/v1/accounts/get_accounts
 
 METHOD:
-GET  
+POST 
   
 BODY:
 {
@@ -799,7 +799,7 @@ PATH:
 api/v1/reports/get_report_format
 
 METHOD:
-GET
+POST
 
 BODY:
 {
@@ -883,7 +883,7 @@ PATH:
 api/v1/reports/get_profile_format
 
 METHOD:
-GET
+POST
 
 BODY:
 {
@@ -921,7 +921,7 @@ api/v1/reports/save_report
 METHOD:
 POST
 
-BODY: 
+
 BODY: 
 {
     "token": "dd57715b2d0b0eb216df128a115edcb887dfd4d6ca5deb647b70c9e143076249",
@@ -1196,7 +1196,7 @@ PATH:
 api/v1/reports/get_reports   
   
 METHOD: 
-GET  
+POST
   
 BODY:  
 {
@@ -1437,7 +1437,7 @@ EXAMPLE PATH:
 /api/v1/reports/get_profile/bd4b4e84-3ba5-4837-b544-7da8c77ed0dc  
   
 METHOD:
-GET
+POST
 
 BODY:
 {
@@ -1500,7 +1500,7 @@ PATH:
 /api/v1/reports/get_profiles  
   
 METHOD:
-GET
+POST
 
 
 BODY:  
@@ -1615,7 +1615,7 @@ PATH:
 /get_image
   
 METHOD:  
-GET 
+POST
   
 BODY:  
 {  
